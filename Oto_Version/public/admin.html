@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Program İsmi Belirle · Yönetim</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="mark" id="initials">Pİ</span>
+          <div>
+            <span id="logoName">Program İsmi Belirle</span>
+            <small>Yönetim paneli</small>
+          </div>
+        </div>
+        <nav>
+          <button class="nav active" data-tab="dashboard">◉ &nbsp; Yayın durumu</button>
+          <button class="nav" data-tab="gifts">◇ &nbsp; Hediyeler & müzik</button>
+          <button class="nav" data-tab="settings">⚙ &nbsp; Ayarlar</button>
+          <button class="nav" data-tab="history">↺ &nbsp; Geçmiş</button>
+          <button class="nav" data-tab="test">▷ &nbsp; Test ortamı</button>
+          <button class="nav" data-tab="stage">♧ &nbsp; Sahne yönetimi</button>
+        </nav>
+        <div class="side-bottom">
+          <span id="bridgeBadge">● Bağlantı bekleniyor</span>
+          <small>Yerel uygulama • v1.0</small>
+        </div>
+      </aside>
+      <main class="content">
+        <header>
+          <div>
+            <small class="eyebrow" id="headerName">Program İsmi Belirle</small>
+            <h1 id="pageTitle">Yayın durumu</h1>
+          </div>
+          <div class="head-actions">
+            <button id="openLive" class="secondary">Yayın ekranını aç ↗</button>
+            <button id="save" class="primary" hidden>Ayarları kaydet</button>
+          </div>
+        </header>
+        <div id="toast" role="status" hidden></div>
+        <section class="tab active" id="dashboard">
+          <div class="stats">
+            <div class="stat">
+              <small>SAHNEDE</small>
+              <strong id="statActive">0/14</strong>
+            </div>
+            <div class="stat">
+              <small>BEKLEYEN</small>
+              <strong id="statQueue">0</strong>
+            </div>
+            <div class="stat">
+              <small>KASABA MUHTARI</small>
+              <strong id="statMayor">—</strong>
+            </div>
+            <div class="stat">
+              <small>OTURUM</small>
+              <strong id="statMode">—</strong>
+            </div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel preview">
+              <div class="panel-heading">
+                <h2>Telefon görünümü</h2>
+                <span>9:16 · 1080×1920</span>
+              </div>
+              <div class="phone"><iframe src="/live?mute=1" title="Yayın görüntüsü"></iframe></div>
+              <div class="preview-link">
+                <code id="obsLink"></code>
+                <button class="secondary compact" id="copyObs">Kopyala</button>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <h2>Yayın oturumu</h2>
+                <p>
+                  Yeni yayın başlatmak muhtar puanını ve katılımcıları sıfırlar. Önceki yayın
+                  kayıtları korunur.
+                </p>
+                <div class="button-row">
+                  <button class="primary" id="newLive">Yeni gerçek yayın</button>
+                  <button class="secondary" id="resume">Devam et</button>
+                  <button class="secondary" id="restoreLive" hidden>
+                    Korunan gerçek yayına dön
+                  </button>
+                  <button class="secondary" id="pause">Duraklat</button>
+                </div>
+                <p id="sessionInfo" class="muted"></p>
+              </div>
+              <div class="panel">
+                <h2>Bağlantı durumu</h2>
+                <div class="connection offline" id="bridgeStatus">Bekleniyor</div>
+                <p id="bridgeDetail"></p>
+                <p class="muted">
+                  Yerel bağlantının açık olması yayının aktif olduğunu tek başına göstermez.
+                </p>
+              </div>
+              <div class="panel">
+                <h2>Çalan müzik</h2>
+                <strong id="nowPlaying">—</strong>
+                <p id="pendingSong" class="muted"></p>
+                <p id="musicReady"></p>
+              </div>
+              <div class="panel">
+                <h2>Bekleme listesi</h2>
+                <div id="queueList" class="list"></div>
+              </div>
+              <div class="panel">
+                <h2>Muhtarlık sıralaması</h2>
+                <div id="ranking" class="list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="tab" id="gifts">
+          <div class="panel">
+            <h2>Katılım ve Dans Lideri</h2>
+            <p>
+              Hediye isimleriyle eşleşme yapılır. Hediye kimliği biliniyorsa girmen daha kesin
+              eşleşme sağlar. İlk üç hediye katılım, dördüncü dans lideri, beşinci şov içindir. Boş
+              bırakılan kimlik ve alternatif adlar kullanılmaz. Test puanı yalnızca deneme içindir.
+            </p>
+            <div id="joinConfig" class="gift-config"></div>
+          </div>
+          <div class="panel">
+            <h2>Müzik seçenekleri</h2>
+            <p>
+              Her şarkıya yayın kullanım hakkı bulunan yerel bir ses dosyası yükle. Hediye/animasyon
+              ve tahmini ritim ayarlarını değiştirebilirsin.
+            </p>
+            <div id="musicConfig" class="gift-config"></div>
+          </div>
+        </section>
+        <section class="tab" id="settings">
+          <div class="panel">
+            <h2>Bağlantı ve yayın</h2>
+            <label class="name-field">
+              Program adı
+              <input
+                type="text"
+                id="programName"
+                maxlength="32"
+                placeholder="Program İsmi Belirle"
+                autocomplete="off"
+              />
+            </label>
+            <div class="form-grid">
+              <label>
+                Yerel WebSocket adresi
+                <input
+                  id="bridgeInput"
+                  type="text"
+                  placeholder="ws://127örnek/"
+                  autocomplete="off"
+                />
+              </label>
+              <label>
+                Hediye bağlantısı
+                <select id="enabled">
+                  <option value="true">Açık</option>
+                  <option value="false">Kapalı</option>
+                </select>
+              </label>
+              <label>
+                Müzik ses seviyesi (%)
+                <input id="volume" type="number" min="0" max="100" />
+              </label>
+              <label>
+                Müzik değişim beklemesi (saniye)
+                <input id="delay" type="number" min="1" max="120" />
+              </label>
+              <label>
+                Otomatik çalma
+                <select id="shuffle">
+                  <option value="true">Karışık</option>
+                  <option value="false">Liste sırası</option>
+                </select>
+              </label>
+              <label>
+                Animasyon kalitesi
+                <select id="quality">
+                  <option value="high">Yüksek (60 FPS)</option>
+                  <option value="low">Düşük (30 FPS)</option>
+                </select>
+              </label>
+              <label>
+                Sağ güvenli boşluk (%)
+                <input id="safeRight" type="number" step="0.5" min="3" max="18" />
+              </label>
+              <label>
+                Alt güvenli boşluk (%)
+                <input id="safeBottom" type="number" step="0.5" min="2" max="18" />
+              </label>
+            </div>
+            <p class="muted">
+              OBS Browser Source: 1080 × 1920 çözünürlük, yayın ekranı bağlantısı. Örnek adresi
+              kendi yerel bağlantı adresinizle değiştirin. Kaynağınız hazır olunca hediye
+              bağlantısını açın ve ayarları kaydedin.
+            </p>
+          </div>
+        </section>
+        <section class="tab" id="history">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Son hediye olayları</h2>
+              <a href="/api/history" class="secondary" download>Tam geçmişi indir</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Saat</th>
+                    <th>Kullanıcı</th>
+                    <th>Hediye / ID</th>
+                    <th>Adet</th>
+                    <th>Puan</th>
+                    <th>Sonuç</th>
+                  </tr>
+                </thead>
+                <tbody id="giftLogs"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Önceki yayınlar</h2>
+            <div id="historyList" class="list"></div>
+          </div>
+        </section>
+        <section class="tab" id="test">
+          <div class="panel">
+            <h2>Ayrı test yayını</h2>
+            <p>
+              Test modu gerçek hediye olaylarını almaz ve gerçek yayın puanlarıyla karışmaz. Yayın
+              ekranı TEST etiketi gösterir.
+            </p>
+            <button class="primary" id="newTest">Yeni test yayını</button>
+            <div id="testPreview" aria-live="polite"></div>
+            <div class="form-grid test-form">
+              <label>
+                Kullanıcı adı
+                <input id="testName" value="Deneme01" />
+              </label>
+              <label>
+                Hediye
+                <select id="testGift"></select>
+              </label>
+              <label>
+                Adet
+                <input id="testCount" max="100000" type="number" value="1" min="1" />
+              </label>
+              <label>
+                <span id="priceLabel">Toplam puan</span>
+                <input id="testCoins" type="number" value="1" min="1" max="1000000" readonly />
+              </label>
+            </div>
+            <button class="primary" id="sendTest">Test hediyesi gönder</button>
+            <button class="secondary" id="fillTest">20 örnek katılımcı gönder</button>
+            <p id="testStatus"></p>
+          </div>
+          <div class="panel">
+            <h2>Test yayın ekranı</h2>
+            <div class="phone"><iframe src="/live?mute=1" title="Test ekranı"></iframe></div>
+          </div>
+        </section>
+        <section class="tab" id="stage">
+          <div class="stageBox">
+            <h2>Karakter ekle</h2>
+            <form id="stageForm">
+              <label>
+                İsim
+                <input
+                  id="stageName"
+                  required
+                  maxlength="128"
+                  placeholder="Örn. Deniz"
+                  autocomplete="off"
+                />
+              </label>
+              <label>
+                Süre (dk)
+                <input
+                  id="stageMinutes"
+                  type="number"
+                  required
+                  min="1"
+                  max="1440"
+                  step="1"
+                  value="2"
+                />
+              </label>
+              <button id="stageAdd" class="primary">Ekle</button>
+            </form>
+            <p id="stageHint"></p>
+          </div>
+          <div class="stageBox">
+            <h2 id="stageCount">Dans sırası</h2>
+            <ol id="stageList"></ol>
+          </div>
+          <dialog id="stageConfirm" aria-labelledby="stageQuestion">
+            <h3 id="stageQuestion"></h3>
+            <p id="stageDetail"></p>
+            <div>
+              <button id="stageNo" autofocus>Hayır</button>
+              <button id="stageYes">Evet</button>
+            </div>
+          </dialog>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

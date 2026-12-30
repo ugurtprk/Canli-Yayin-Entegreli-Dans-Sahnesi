@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Program İsmi Belirle · Yayın</title>
+    <link rel="stylesheet" href="/live.css" />
+  </head>
+  <body>
+    <main id="broadcast" class="broadcast">
+      <header class="top">
+        <div class="mayor">
+          <span class="crown">♛</span>
+          <div>
+            <span class="overline">KASABA MUHTARI</span>
+            <strong id="mayorName">Henüz yok</strong>
+            <small id="mayorCoins">—</small>
+          </div>
+        </div>
+        <div class="brand">
+          <span>• CANLI •</span>
+          <h1 id="liveName">Program İsmi Belirle</h1>
+        </div>
+      </header>
+      <section class="stage">
+        <canvas id="scene" aria-label="Animasyonlu kasaba meydanı"></canvas>
+        <div class="stage-top">
+          <div class="capacity">
+            <span class="dot"></span>
+            <strong id="capacity">0 / 14</strong>
+            <span>sahnede</span>
+          </div>
+          <div id="leader" class="leader"></div>
+        </div>
+        <div id="empty" class="empty">Dansa ilk sen katıl!</div>
+        <div class="track">
+          <span class="music-icon">♫</span>
+          <div>
+            <span class="overline" id="trackLabel">ŞU AN ÇALAN</span>
+            <strong id="trackName">Müzik hazırlanıyor</strong>
+            <span id="trackMode" class="track-mode"></span>
+          </div>
+          <div class="equalizer">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+        <div id="pending" class="pending" hidden></div>
+        <div class="test" id="test" hidden>TEST YAYINI</div>
+      </section>
+      <section class="wait">
+        <div class="section-head">
+          <h2>Sıradakiler</h2>
+          <span id="queueCount">0 bekliyor</span>
+        </div>
+        <div id="queue" class="queue"></div>
+      </section>
+      <section class="options">
+        <div class="music-list">
+          <h2>♫ Müziği değiştir</h2>
+          <div id="musicOptions"></div>
+        </div>
+        <div class="join-list">
+          <h2>Dansa katıl</h2>
+          <div id="joinOptions"></div>
+          <p class="rule">
+            Dans lideri ve şov hediyeleri yalnızca sahnedeki katılımcıları etkiler. Diğer izleyiciler
+            sadece puan kazanır.
+          </p>
+        </div>
+      </section>
+      <footer class="bottom"><span id="status">●</span></footer>
+    </main>
+    <script type="module" src="/live.js"></script>
+  </body>
+</html>

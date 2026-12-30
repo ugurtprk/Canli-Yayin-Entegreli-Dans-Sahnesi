@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Program İsmi Belirle · Manuel</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <main>
+      <section>
+        <header>
+          <strong id="brand">Program İsmi Belirle</strong>
+          <span id="status">Bağlanıyor…</span>
+        </header>
+        <h1>
+          Yayın yönetimi
+          <small>Manuel · 1.11</small>
+        </h1>
+        <p>Buradaki işlemler OBS’ye anında yansır. Katılım ücretsizdir.</p>
+        <details>
+          <summary>Ayarlar</summary>
+          <form id="settings">
+            <label
+              >Program adı<input
+                id="programName"
+                name="programName"
+                maxlength="32"
+                placeholder="Program İsmi Belirle"
+            /></label>
+            <label
+              >Animasyon kalitesi<select id="quality" name="quality">
+                <option value="high">Yüksek (60 FPS)</option>
+                <option value="low">Düşük (30 FPS)</option>
+              </select></label
+            >
+            <label
+              ><img id="preview1" src="/icons/1.svg" alt="" /> Dans lideri<input
+                id="leaderName"
+                name="leaderName"
+                maxlength="20"
+                placeholder="Hediye 1"
+            /></label>
+            <label
+              ><img id="preview2" src="/icons/2.svg" alt="" /> Şov ve ek süre<input
+                id="showName"
+                name="showName"
+                maxlength="20"
+                placeholder="Hediye 2"
+            /></label>
+            <label
+              >Dans lideri görseli<input
+                type="file"
+                id="image1"
+                accept="image/png,image/jpeg,image/webp"
+              /><button type="button" id="reset1">Varsayılana dön</button></label
+            >
+            <label
+              >Şov görseli<input
+                type="file"
+                id="image2"
+                accept="image/png,image/jpeg,image/webp"
+              /><button type="button" id="reset2">Varsayılana dön</button></label
+            >
+            <small class="wide"
+              >PNG, JPG veya WebP · En fazla 5 MB. Görsel değişiklikleri kaydettiğinizde yayına
+              yansır.</small
+            >
+            <label class="wide"
+              >OBS satırı<input id="obsText" name="obsText" maxlength="250" /><small
+                >Yalnızca önizlemenin altındaki yazıyı değiştirir. Boş bırakınca gerçek yayın adresi
+                gösterilir.</small
+              ></label
+            >
+            <button>Ayarları kaydet</button><output id="saved" role="status"></output>
+          </form>
+        </details>
+        <form id="add">
+          <label>
+            Katılımcı adı
+            <input
+              id="name"
+              placeholder="Sohbetteki isim"
+              autocomplete="off"
+              maxlength="64"
+              required
+              autofocus
+            />
+          </label>
+          <label>
+            Dakika
+            <input type="number" id="mins" min="1" max="1440" value="10" required />
+          </label>
+          <button id="submit">+ Ekle</button>
+        </form>
+        <section class="waiting">
+          <header>
+            <h2>
+              Bekleme sırası
+              <small id="waitingCount">0</small>
+            </h2>
+          </header>
+          <p id="hint">Yer açıldığında ilk kişi otomatik katılır. Süre sahnede başlar.</p>
+          <form id="enqueue">
+            <label>
+              Bekleyen adı
+              <input
+                id="waitingName"
+                placeholder="Sıraya eklenecek isim"
+                maxlength="64"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label>
+              Dakika
+              <input id="waitingMinutes" type="number" min="1" max="1440" value="10" required />
+            </label>
+            <button>Sıraya ekle</button>
+          </form>
+          <div id="queue"></div>
+        </section>
+        <div id="msg" role="status"></div>
+        <header>
+          <h2>
+            Dans
+            <small id="total"></small>
+          </h2>
+          <button id="reset">Sahneyi ve sırayı temizle</button>
+        </header>
+        <p>
+          <b id="leaderText">Hediye 1</b> dans liderini değiştirir.
+          <b id="showText">Hediye 2</b> her basışta 15 dk şov ve 15 dk ek süre verir.
+        </p>
+        <div id="list"></div>
+        <details>
+          <summary>
+            Arka plan müziği
+            <span id="ready"></span>
+          </summary>
+          <label>
+            Ses düzeyi
+            <input id="volume" type="range" min="0" max="100" />
+          </label>
+          <p>
+            Yüklenen parçalar sırayla çalar. Yalnızca yayın izniniz olan dosyaları kullanın. Kendi
+            YouTube veya kaynak bağlantınızı referans alanına yazabilirsiniz. Bağlantı ses çalmaz.
+            Ses dosyası seçildiğinde yüklenir. Diğer alanlar için kaydet düğmesine basın.
+          </p>
+          <div id="tracks"></div>
+        </details>
+      </section>
+      <aside>
+        <iframe title="Sessiz yayın önizlemesi" src="/live?mute=1"></iframe>
+        <a href="/live?mute=1" target="_blank">Sessiz önizlemeyi aç ↗</a>
+        <code id="obsUrl"></code>
+      </aside>
+    </main>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

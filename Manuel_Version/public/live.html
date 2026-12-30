@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Program İsmi Belirle · Yayın</title>
+    <link rel="stylesheet" href="/live.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong id="brand">Program İsmi Belirle</strong>
+        <span id="count">0 / 17</span>
+      </header>
+      <section>
+        <h1>ÜCRETSİZ KATILIN</h1>
+        <p>
+          Sohbete
+          <b>“katıl”</b>
+          yazın, sizi ekleyelim.
+        </p>
+      </section>
+      <canvas id="scene"></canvas>
+      <div class="waiting">
+        <div class="heading">
+          <h2>Bekleme sırası</h2>
+          <small id="waitingCount">0 kişi</small>
+        </div>
+        <ol id="waitingList" aria-label="Sıradaki ilk altı kişi"></ol>
+      </div>
+      <footer>
+        <article>
+          <img id="gift1" src="/icons/1.svg" alt="" />
+          <div>
+            <h2 id="leaderName">Hediye 1</h2>
+            Dans lideri ol
+          </div>
+        </article>
+        <article>
+          <img id="gift2" src="/icons/2.svg" alt="" />
+          <div>
+            <h2 id="showName">Hediye 2</h2>
+            15 dk şov
+            <br />
+            +15 dk katılım
+          </div>
+        </article>
+      </footer>
+    </main>
+    <script type="module" src="/live.js"></script>
+  </body>
+</html>

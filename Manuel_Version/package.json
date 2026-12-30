@@ -1,0 +1,13 @@
+{
+  "name": "canli-yayin-dans-sahnesi-manuel",
+  "version": "1.11.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
