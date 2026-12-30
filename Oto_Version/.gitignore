@@ -1,0 +1,15 @@
+/data/
+node_modules/
+coverage/
+*.log
+.env*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
+
+*.jsonl
+*.tmp
+*.bak
+*.local
