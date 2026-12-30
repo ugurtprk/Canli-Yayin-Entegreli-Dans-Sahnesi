@@ -3,6 +3,8 @@
 
 © 2026 Uğur Toprak
 
+GitHub: https://github.com/ugurtprk
+
 ### 1. Kapsam ve izinler
 
 
@@ -13,6 +15,7 @@ Hak sahibi, aşağıdaki hakları herkese dünya genelinde, yasal koruma süresi
 - **Yayma** — Özgün veya değiştirilmiş kopyaları paylaşabilir, satabilir, kiralayabilir ve ödünç verebilirsiniz.
 - **Temsil** — Yazılımı ve oluşturduğu sahneyi etkinliklerde veya izleyici önünde gösterebilirsiniz.
 - **Umuma iletim** — Yazılımı internet üzerinden yayımlayabilir, erişime açabilir ve sahneyi canlı veya kayıtlı yayınlarda kullanabilirsiniz.
+- **Atıfta bulunma** —  Geliştiricinin adının belirtilmesi, kaynak gösterilmesi ya da proje bağlantısının paylaşılması zorunlu değildir.
 
 Değişikliklerinizi yayımlamanız, kaynak kodunuzu açmanız, geliştiriciden ayrıca izin almanız veya gelirinizden pay vermeniz gerekmez.
 
