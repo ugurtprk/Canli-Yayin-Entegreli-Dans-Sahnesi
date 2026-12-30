@@ -1,32 +1,73 @@
 # Canlı Yayın Entegreli Dans Sahnesi
 
-Bu klasörde Türk halk oyunlarından esinlenilmiş aynı dans sahnesini iki farklı şekilde yönetmenizi sağlayan bağımsız uygulamalar bulunur. Başlamak için yalnızca kullanmak istediğiniz sürümün klasörünü açmanız yeterlidir.
+Türk halk oyunlarından esinlenilerek geliştirilen, canlı yayınlar için tasarlanmış interaktif bir 3D dans sahnesidir.
 
-## Neden iki sürüm var?
+Yayıncıların izleyicileri dans sahnesine dahil etmesini, katılımcıları yönetmesini ve etkileşimli bir yayın ortamı oluşturmasını sağlar.
 
-Bazı yayıncılar sohbetten gelen katılım isteklerini kendileri takip etmek ister. Bazıları ise yayın sırasında her hediyeye tek tek müdahale etmeden sahnenin ilerlemesini tercih eder. İki sürüm bu farklı kullanım biçimleri için hazırlandı.
+Proje, birbirinden bağımsız çalışan manuel ve otomatik olmak üzere iki farklı sürüm içerir.
 
-### [Manuel_Version](./Manuel_Version/)
+## Temel özellikler
 
-Sohbete “katıl” yazan bir izleyiciyi sahneye almak için adını ve süresini panele girersiniz. Dans liderini ve şov yapacak kişiyi siz seçersiniz. Sahne dolduğunda izleyicileri sıraya ekleyebilirsiniz. Yer açıldığında sıradaki kişi otomatik katılır.
+- İnteraktif 3D dans sahnesi
+- Halay, horon ve oyun havası animasyonları
+- Katılımcı ve süre yönetimi
+- Otomatik ilerleyen bekleme sırası
+- Dans lideri belirleme
+- Özel dans ve şov sistemi
+- Özelleştirilebilir müzik ve hediye sistemi
+- Özelleştirilebilir program adı ve yayın ekranı
+- Yönetim paneli
+- OBS Studio ve uyumlu canlı yayın yazılımları için tarayıcı kaynağı desteği
 
-Harici bir hediye bağlantısı kurmadan başlamak istiyorsanız bu sürümü seçebilirsiniz.
+---
 
-### [Oto_Version](./Oto_Version/)
+## Manuel Version
 
-Katılım, liderlik, şov ve müzik değişikliği için hediye kuralları belirleyebilirsiniz. Uyumlu bir yerel WebSocket kaynağı bağladığınızda uygulama gelen olayları bu kurallara göre işler.
+Yayıncının dans sahnesini doğrudan yönetim paneli üzerinden kontrol ettiği sürümdür.
 
-Bağlantı kurmadan da yayın ekranını açabilir, katılımcıları elle ekleyebilir ve paneldeki test ortamında örnek hediyelerle kuralları deneyebilirsiniz.
+Katılımcı ekleme, süre belirleme, dans lideri seçme ve özel şov işlemleri yayıncı tarafından gerçekleştirilir.
 
-## Tek sürüm kullanacaksanız
+Harici bir hediye bağlantısı gerektirmeden kullanılabilir.
 
-İki klasörün de kendi sunucusu, ayarları ve uygulama dosyaları vardır. Birini çalıştırmak için diğerini kurmanız veya açık tutmanız gerekmez.
+[Manuel sürümü incele](./Manuel_Version/)
 
-- Yalnızca manuel sürümü kullanacaksanız bilgisayarınızdaki `Oto_Version` klasörünü silebilirsiniz.
-- Yalnızca otomatik sürümü kullanacaksanız bilgisayarınızdaki `Manuel_Version` klasörünü silebilirsiniz.
-- İkisini de denemek isterseniz klasörleri yan yana tutabilirsiniz. Manuel sürüm varsayılan olarak `8766`, otomatik sürüm `8765` portunu kullanır.
+<p align="center">
+  <img width="49%" alt="Manuel1" src="https://github.com/user-attachments/assets/ebb04eed-0d38-480e-85a2-17863e3a7c19" />
+  <img width="49%" alt="Manuel2" src="https://github.com/user-attachments/assets/9c2786b1-b26f-4317-b577-a3b7380ec825" />
+</p>
 
-**Daha önce çalıştırdığınız bir sürümü silmeden önce** o klasördeki `data` klasörünü kontrol edin. Varsayılan ayarlarda yüklediğiniz müzikler, görseller ve kayıtlı ayarlar burada saklanır. Saklamak istediklerinizi proje klasörünün dışına yedekleyin.
+---
+
+## Oto Version
+
+Canlı yayınlardan gelen hediye etkileşimlerini, belirlenen kurallara göre otomatik olarak işleyebilen sürümdür.
+
+Uyumlu bir WebSocket kaynağı üzerinden katılım, süre, dans liderliği, özel şov ve müzik değiştirme işlemleri gerçekleştirilebilir.
+
+Yayıncı gerektiğinde yönetim panelinden manuel müdahalede de bulunabilir.
+
+Kasaba Muhtarı sistemi, yayın geçmişi ve bağımsız test ortamı içerir.
+
+[Otomatik sürümü incele](./Oto_Version/)
+
+<p align="center">
+  <img width="49%" alt="Otomatik1" src="https://github.com/user-attachments/assets/792ff0b0-4ba0-4c18-b5e6-9c9d5007332b" />
+  <img width="49%" alt="Otomatik2" src="https://github.com/user-attachments/assets/c2617c76-31ef-453f-8f3d-e129a93ec6c6" />
+</p>
+
+---
+
+## Sürüm karşılaştırması
+
+| Özellik | Manuel Version | Oto Version |
+|---|:---:|:---:| 
+| Yönetim paneli | ✅ | ✅ |
+| Sahne kapasitesi | 17 kişi | 14 kişi |
+| Katılımcı ekleme | Manuel | Manuel ve otomatik |
+| Bekleme sırası | ✅ | ✅ |
+| Dans lideri | Manuel | Manuel ve otomatik |
+| Özel dans ve şov | Manuel | Manuel ve otomatik |
+| Müzik yönetimi | Manuel | Manuel ve hediye etkileşimli |
 
 ## Kurulum ve kullanım belgeleri
 
@@ -34,21 +75,61 @@ Her sürümün çalışma mantığı, kurulum adımları ve özelleştirme seçe
 
 | Sürüm | Genel rehber | Kurulum | Ayarlar |
 |---|---|---|---|
-| Manuel Version | [m_version_rehber.md](./Manuel_Version/m_version_rehber.md) | [m_version_kurulum.md](./Manuel_Version/m_version_kurulum.md) | [m_version_ayarlar.md](./Manuel_Version/m_version_ayarlar.md) |
-| Oto Version | [o_version_rehber.md](./Oto_Version/o_version_rehber.md) | [o_version_kurulum.md](./Oto_Version/o_version_kurulum.md) | [o_version_ayarlar.md](./Oto_Version/o_version_ayarlar.md) |
+| Manuel Version | [Rehber](./Manuel_Version/m_version_rehber.md) | [Kurulum](./Manuel_Version/m_version_kurulum.md) | [Ayarlar](./Manuel_Version/m_version_ayarlar.md) |
+| Oto Version | [Rehber](./Oto_Version/o_version_rehber.md) | [Kurulum](./Oto_Version/o_version_kurulum.md) | [Ayarlar](./Oto_Version/o_version_ayarlar.md) |
 
-### Okuma sırası
+### Önerilen okuma sırası
 
-1. Rehber: Programın çalışma mantığı ve dosya yapısı.
-2. Kurulum: Gereksinimler ve çalıştırma adımları.
-3. Ayarlar: Programı kendi yayınınıza göre özelleştirme.
+1. Rehber — Programın çalışma mantığı ve dosya yapısı.
+2. Kurulum — Sistem gereksinimleri ve çalıştırma adımları.
+3. Ayarlar — Programı kendi yayınınıza göre özelleştirme.
 
-## Yayıncı için öneriler
+## Sistem gereksinimleri
 
-- Yayına başlamadan önce hediye eşleştirmelerini ve ekranda duyurduğunuz süreleri deneyin.
-- Yayın yaptığınız platformun otomasyon, hediye ve gelir elde etme kurallarını kontrol edin.
-- Katılımcı adları ve hediye geçmişi gibi bilgileri paylaşmadan önce gizliliği gözetin. Tanıtım görsellerinde örnek isimler kullanın.
-- Yönetim panelini herkese açık internete açmayın. Yalnızca güvendiğiniz bağlantı kaynaklarını kullanın.
-- Yerel ayarları ve medyayı yedekleyin. Kişisel kayıtları, erişim bilgilerini ve kendi data klasörünüzü herkese açık depoya yüklemeyin.
+- Windows işletim sistemi
+- Node.js 22 veya üzeri
+- Güncel bir internet tarayıcısı
+- Canlı yayın için uyumlu bir yayın yazılımı
 
-[Kullanım ve lisans koşulları](./LICENSE.md)
+Otomatik hediye işlemleri için uyumlu bir WebSocket bağlantı kaynağı gereklidir.
+
+## Kullanılan teknolojiler
+
+- JavaScript
+- Node.js
+- HTML
+- CSS
+- WebSocket
+
+## Proje yapısı
+
+```text
+Canli-Yayin-Entegreli-Dans-Sahnesi/
+├── Assets/
+├── Manuel_Version/
+├── Oto_Version/
+├── LICENSE.md
+└── README.md
+```
+
+Her iki sürümün kendi sunucusu, ayarları ve uygulama dosyaları bulunmaktadır.
+
+Yalnızca kullanmak istediğiniz sürümü kurabilir ve çalıştırabilirsiniz. İki sürümün birlikte kurulması zorunlu değildir.
+
+## Yayıncılar için bilgilendirme
+
+- Yayına başlamadan önce programı ve hediye kurallarını test edin.
+- Yayın yaptığınız platformun kullanım kurallarını kontrol edin.
+- Kullanılan müzik ve görsellerin yayın haklarına dikkat edin.
+- Katılımcı bilgilerinin gizliliğini koruyun.
+- Yönetim panelini herkese açık internete açmayın.
+- Kişisel ayarlarınızı ve medya dosyalarınızı yedekleyin.
+
+Bu proje bağımsız olarak geliştirilmiştir. Adı geçen üçüncü taraf yazılımlar ve yayın platformlarıyla resmî bir ortaklığı bulunmamaktadır.
+
+## Lisans
+
+Projenin kullanım, paylaşım ve lisans koşulları aşağıdaki belgede açıklanmıştır.
+
+[LICENSE.md](./LICENSE.md)
+
